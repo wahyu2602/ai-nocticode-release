@@ -1,0 +1,8 @@
+# Biner hasil build TIDAK di-commit ke git — diunggah via GitHub Releases.
+# Folder bin/ hanya penampung sementara sebelum di-upload.
+bin/*
+!bin/.gitkeep
+
+# Artefak build lain (seandainya ada)
+dist/
+*.exe
