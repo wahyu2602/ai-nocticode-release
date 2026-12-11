@@ -8,7 +8,7 @@ Biner diunggah lewat **GitHub Releases** (bukan commit ke git) agar repo ringan 
 ## Prasyarat
 
 - Repo source: `ai-nocticode` (dengan Bun terinstall).
-- Rekening GitHub dengan akses ke repo `ai-noticode-release`.
+- Rekening GitHub dengan akses ke repo `ai-nocticode-release`.
 
 ## Alur Rilis
 
@@ -34,16 +34,16 @@ Script menghasilkan 4 executable native di folder `dist/`:
 
 ```bash
 # contoh (sesuaikan path)
-cp dist/nocticode-darwin-x64        ../ai-noticode-release/bin/
-cp dist/nocticode-darwin-arm64      ../ai-noticode-release/bin/
-cp dist/nocticode-windows-x64.exe   ../ai-noticode-release/bin/
-cp dist/nocticode-linux-x64         ../ai-noticode-release/bin/
+cp dist/nocticode-darwin-x64        ../ai-nocticode-release/bin/
+cp dist/nocticode-darwin-arm64      ../ai-nocticode-release/bin/
+cp dist/nocticode-windows-x64.exe   ../ai-nocticode-release/bin/
+cp dist/nocticode-linux-x64         ../ai-nocticode-release/bin/
 ```
 
 ### 3. Tandai versi dengan Git tag
 
 ```bash
-cd ../ai-noticode-release
+cd ../ai-nocticode-release
 git tag v0.1.0
 git push origin v0.1.0
 ```
@@ -55,7 +55,7 @@ git push origin v0.1.0
 **Lewat CLI `gh` (recommended):**
 
 ```bash
-cd ../ai-noticode-release
+cd ../ai-nocticode-release
 gh release create v0.1.0 \
   bin/nocticode-darwin-x64 \
   bin/nocticode-darwin-arm64 \
@@ -66,7 +66,7 @@ gh release create v0.1.0 \
 ```
 
 **Lewat Web UI:**
-1. GitHub → repo `ai-noticode-release` → **Releases** → **Draft a new release**.
+1. GitHub → repo `ai-nocticode-release` → **Releases** → **Draft a new release**.
 2. Pilih tag `v0.1.0`, isi judul & catatan.
 3. Upload keempat biner dari folder `bin/`.
 4. **Publish release**.
