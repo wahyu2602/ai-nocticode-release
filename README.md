@@ -1,7 +1,69 @@
-# AI Nocticode — Release
+# 🤖 AI Nocticode — Release
 
-> **Biner rilis resmi AI Nocticode** — build self-contained per platform, tanpa perlu meng-clone source.
-> Dibagikan untuk siapa saja yang ingin menjalankan AI Nocticode tanpa instalasi Node / tanpa build dari source.
+> **Biner rilis resmi AI Nocticode** — *Semi-Autonomous AI Developer Agent* dalam satu executable, tanpa perlu meng-clone source atau menginstal Node.js.
+>
+> Unduh sesuai sistem operasi kamu dari halaman **[Releases](../../releases)**.
+
+---
+
+## 🧠 Apa itu AI Nocticode?
+
+**AI Nocticode** adalah **AI Software Engineer Agent** yang tidak hanya memberi saran — ia **berpikir, merencanakan, dan langsung mengeksekusi** perubahan di dalam workspace pengembangan kamu.
+
+Dibangun dengan **filosofi dua peran** agar produktif tanpa kehilangan kendali:
+
+| Peran | Pihak | Tanggung Jawab |
+|---|---|---|
+| 🏗️ **Architect** | **Kamu** | Mengarahkan arah proyek, meninjau logika, mengelola Git, deployment |
+| 🔨 **Builder** | **AI Nocticode** | Eksekusi "pekerjaan berat" — implementasi fitur, berburu bug, riset API, manipulasi filesystem |
+
+---
+
+## ✨ Fitur Unggulan
+
+- **Reasoning & Acting (ReAct)** — Tidak menebak; berpikir → menjalankan tool → mengamati hasil → menyempurnakan pendekatan hingga tujuan tercapai.
+- **3 Mode Operasional** — `Chat` (riset & tanya jawab), `Planner` (roadmap & task), `Code` (development & debugging), masing-masing dengan toolset khusus.
+- **Self-Evolution (AI Evolution)** — Belajar dari kesalahan sendiri & mengingat preferensi kamu lintas sesi.
+- **Memory Tahan Lama** — Long-term memory untuk pengetahuan khusus proyek & profil pengguna.
+- **Web Research** — Cari & baca dokumentasi/API secara real-time dari dalam terminal.
+- **Project Mapping** — Scan otomatis struktur file & dependensi proyek menjadi peta yang bisa di-query.
+- **Structured Testing** — Menjalankan test suite dan mengembalikan verdict pass/fail terstruktur untuk alur **TDD**.
+- **Dual-Model Architecture** — Model utama untuk reasoning + model summarizer terpisah untuk kompresi riwayat (hemat token & biaya).
+- **Session RAG** — Ingatan antar-session lewat pencarian semantik atas riwayat percakapan.
+- **Cost & Token Tracking** — Memantau penggunaan token dan biaya aktual (USD) per task.
+- **Terminal Sandbox** — Eksekusi perintah shell di dalam workspace dengan pelindung perintah berbahaya.
+- **Strategis Planning** — Mengorganisir pekerjaan menjadi milestone & fitur, lalu mempromosikannya menjadi task yang bisa dieksekusi.
+
+---
+
+## 🛠️ Toolset (Tangan Si Agent)
+
+| Tool | Fungsi |
+|---|---|
+| `planner_manager` | Mengelola roadmap strategis — milestone, fitur, promote-to-task |
+| `file_manager` | CRUD penuh pada file & folder (Baca, Tulis, Update, Hapus, Cari) |
+| `run_terminal_command` | Menjalankan perintah shell di dalam workspace (sandbox) |
+| `long_term_memory` | Mengelola pengetahuan tahan lama via pencarian semantik |
+| `ai_evolution` | Self-learning — menyimpan pelajaran dari kegagalan tool/koreksi user |
+| `task_state` | Pelacakan task kompleks multi-langkah agar tujuan tidak terlupakan |
+| `get_date_time_now` | Kesadaran waktu untuk log & operasi sensitif waktu |
+| `search_web` | Pencarian web (Bing) — judul, URL, cuplikan |
+| `goto_page` | Membuka URL & mengekstrak judul + teks penuh halaman |
+| `extract_content` | Mengekstrak konten spesifik dari halaman aktif (opsional CSS selector) |
+| `project_mapper` | Scan proyek → peta struktur file & dependensi yang bisa di-query |
+| `test_runner` | Menjalankan test & mengembalikan verdict {passed, failed, total, failures, framework, durationMs} |
+
+---
+
+## 🚧 Roadmap
+
+Fitur yang sedang dalam pengembangan (akan datang di rilis berikutnya):
+
+- **Structured Git Tool** — operasi git terstruktur (diff, log, stage, commit, branch) tanpa parsing output mentah.
+- **Semantic Code Analysis (LSP-like)** — go-to-definition, find-references, analisis call-graph.
+- **Multi-Modal Input** — dukungan gambar/screenshot untuk debugging visual.
+
+---
 
 ## 📦 Cara Mendapatkan
 
@@ -36,7 +98,9 @@ Saat pertama kali dijalankan, AI Nocticode akan otomatis membuat folder runtime 
 ~/.nocticode/   (config, memory, workspace)
 ```
 
-Semua data pengguna (konfigurasi, memory, workspace) disimpan **lokal** di folder tersebut — tidak ikut menyebar ke mana pun.
+Semua data pengguna (konfigurasi, memory, workspace) disimpan **lokal** di folder tersebut — tidak ikut menyebar ke mana pun. Kamu akan dipandu untuk mengonfigurasi provider AI (API key, base URL, model, token) pada first-run.
+
+---
 
 ## 📄 Changelog
 
