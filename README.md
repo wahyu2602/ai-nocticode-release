@@ -1,5 +1,7 @@
 # 🤖 AI Nocticode — Release
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 > **Biner rilis resmi AI Nocticode** — *Semi-Autonomous AI Developer Agent* dalam satu executable, tanpa perlu meng-clone source atau menginstal Node.js.
 >
 > Unduh sesuai sistem operasi kamu dari halaman **[Releases](../../releases)**.
