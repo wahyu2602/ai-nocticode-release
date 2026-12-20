@@ -1,20 +1,37 @@
 # Changelog
 
-Semua perubahan yang signifikan pada rilis **AI Nocticode** dicatat di file ini.
+All notable changes to the **AI Nocticode** release are documented in this file.
 
-Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan versioning mengikuti [Semantic Versioning](https://semver.org/lang/id/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
 ### Added
-- _(belum ada perubahan — siap untuk rilis berikutnya)_
+- _(nothing yet — ready for the next release)_
+
+## [0.2.0] - 2026-12-20
+
+### Fixed
+- **ai_evolution** — auto-init `ai-evolution.json` on cold start (fixes ENOENT on fresh repos) + auto-heal malformed data.
+- **Terminal tool** — sensitive-command detection now runs per segment, so `rm`/`curl` mid-chain via `&&`/`;` are also caught; fixed 1-character command false positive (escaped-dot → exact match).
+- **Terminal tool** — command output chain is now preserved even when `&&` fails mid-chain.
+- **Planner** — planner file is auto-created when empty (fixes "file planner is empty").
+
+### Changed
+- **Terminal tool** — added `maxOutputLength` option to cap output (default 500 chars, `Infinity` for full).
+- **Terminal tool** — `splitCommands` is more robust: no longer splits operators inside `$()`, backticks, or `{}`.
+- **Prompt system** — step-by-step discipline made explicit (per feature/task within a milestone) + reminder to create the Planner first for complex tasks (prevents detail loss on context truncation).
+
+### Docs
+- **release-guide** — documentation update.
 
 ## [0.1.0] - 2026-12-11
 
 ### Added
-- Inisialisasi repo rilis.
-- Struktur `bin/` untuk penampungan biner per platform.
-- Dokumen rilis (`README.md`, `release-guide.md`).
+- Release repo initialization.
+- `bin/` structure to hold per-platform binaries.
+- Release docs (`README.md`, `release-guide.md`).
 
-[Unreleased]: https://github.com/wahyu2602/ai-nocticode-release/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/wahyu2602/ai-nocticode-release/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.2.0
 [0.1.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.1.0
