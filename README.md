@@ -69,6 +69,29 @@ Fitur yang sedang dalam pengembangan (akan datang di rilis berikutnya):
 
 ## 📦 Cara Mendapatkan
 
+### Opsi A — Instalasi otomatis (macOS & Linux)
+
+Unduh & jalankan installer untuk memasang versi **terbaru** (latest) ke `~/.local/bin`:
+
+```bash
+curl -fsSL https://github.com/wahyu2602/ai-nocticode-release/releases/latest/download/install.sh | bash
+```
+
+Atau unduh installer-nya lalu jalankan secara manual:
+
+```bash
+curl -fsSL -o install.sh https://github.com/wahyu2602/ai-nocticode-release/releases/latest/download/install.sh
+./install.sh            # versi terbaru (latest)
+./install.sh -y         # tanpa konfirmasi
+./install.sh --version=0.2.0   # versi spesifik
+./install.sh --prefix=/usr/local/bin
+./install.sh --uninstall
+```
+
+> Installer mendeteksi OS & arsitektur secara otomatis, memasang binary, lalu menyiapkan PATH (`.zshrc`/`.bashrc`) bila perlu. Windows: gunakan **Opsi B**.
+
+### Opsi B — Unduh manual
+
 Unduh biner sesuai sistem operasi kamu dari halaman **[Releases](../../releases)**
 
 | Platform | Biner |
@@ -127,6 +150,14 @@ Semua data pengguna (konfigurasi, memory, workspace) disimpan **lokal** di folde
 ## 🗑️ Uninstall
 
 Untuk **menghapus AI Nocticode secara bersih** dari sistem kamu:
+
+> Jika kamu memasang via **install.sh**, cukup jalankan:
+> ```bash
+> ./install.sh --uninstall
+> ```
+> Ini akan menghapus biner dan menanyakan apakah data `~/.nocticode/` ikut dihapus.
+
+**Cara manual:**
 
 1. **Hapus biner** yang kamu unduh/pindahkan:
    ```bash
