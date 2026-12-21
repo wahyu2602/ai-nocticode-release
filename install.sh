@@ -127,7 +127,7 @@ release_base_url() {
 
 download_binary() {
   local url="$1" dest="$2"
-  info "Mengunduh $url"
+  info "Mengunduh $url" >&2
   if ! curl -fsSL "$url" -o "$dest"; then
     rm -f "$dest"
     die "Gagal mengunduh binary (versi '$RELEASE_VERSION' mungkin tidak tersedia)."
