@@ -9,6 +9,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - _(nothing yet — ready for the next release)_
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- **CLI** — `--version` / `-v` prints the current version from `package.json` and exits.
+- **CLI** — `--help` / `-h` prints usage, available options, and interactive-mode note, then exits.
+
+### Changed
+- **Prompt system** — explicit mode-switch cadence (1 task = 1 mode-switch cycle) + clarified that mode switching is done by the user.
+- **Prompt system** — unified to English (PERSONA, SOP markers, etc.).
+
+### Docs
+- **README** — added CLI options table and uninstall guide.
+- **release-guide** — removed duplicate copy (now lives in the source repo only).
+
 ## [0.2.0] - 2026-12-20
 
 ### Fixed
@@ -32,6 +46,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `bin/` structure to hold per-platform binaries.
 - Release docs (`README.md`, `release-guide.md`).
 
-[Unreleased]: https://github.com/wahyu2602/ai-nocticode-release/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/wahyu2602/ai-nocticode-release/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.3.0
 [0.2.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.2.0
 [0.1.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.1.0
