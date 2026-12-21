@@ -92,6 +92,26 @@ Unduh biner sesuai sistem operasi kamu dari halaman **[Releases](../../releases)
    ```
    > Windows: double-click `nocticode-windows-x64.exe` atau dari terminal `nocticode-windows-x64.exe`.
 
+## ⌨️ Opsi CLI
+
+Jalankan biner tanpa argumen untuk masuk ke **interactive mode** (menu setup interaktif).
+
+| Opsi | Deskripsi |
+|---|---|
+| `--add-project <path>` | Mendaftarkan folder project dengan membuat symlink ke dalam workspace. Path di dalam workspace & nama project yang sudah ada akan ditolak. |
+| `--add-project=<path>` | Sama seperti di atas, menggunakan sintaks `=`. |
+| `--version`, `-v` | Menampilkan versi saat ini lalu keluar. |
+| `--help`, `-h` | Menampilkan pesan bantuan (usage & semua opsi) lalu keluar. |
+
+Contoh:
+```bash
+./nocticode --version
+# nocticode 1.0.0
+
+./nocticode --help
+./nocticode --add-project /path/ke/project
+```
+
 ## ⚙️ Konfigurasi & Data
 
 Saat pertama kali dijalankan, AI Nocticode akan otomatis membuat folder runtime di:
@@ -104,12 +124,24 @@ Semua data pengguna (konfigurasi, memory, workspace) disimpan **lokal** di folde
 
 ---
 
-## 📄 Changelog
+## 🗑️ Uninstall
 
-Lihat [CHANGELOG.md](CHANGELOG.md) untuk catatan tiap versi.
+Untuk **menghapus AI Nocticode secara bersih** dari sistem kamu:
+
+1. **Hapus biner** yang kamu unduh/pindahkan:
+   ```bash
+   rm /path/ke/nocticode
+   ```
+   > Jika dipasang global: `rm $(which nocticode)`
+
+2. **Hapus semua data runtime** (konfigurasi, memory, workspace, backup):
+   ```bash
+   rm -rf ~/.nocticode/
+   ```
+   > ⚠️ Ini menghapus **semua** konfigurasi, memory, dan project workspace yang terdaftar. Jika kamu hanya ingin berhenti memakai tapi tetap menyimpan datanya, cukup hapus **biner saja** dan biarkan `~/.nocticode/` tetap ada.
 
 ---
 
-## 🛠️ Untuk Maintainer (bukan pengguna akhir)
+## 📄 Changelog
 
-Proses build & rilis dijelaskan di [release-guide.md](release-guide.md).
+Lihat [CHANGELOG.md](CHANGELOG.md) untuk catatan tiap versi.
