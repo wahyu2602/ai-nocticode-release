@@ -129,7 +129,7 @@ Jalankan biner tanpa argumen untuk masuk ke **interactive mode** (menu setup int
 Contoh:
 ```bash
 ./nocticode --version
-# nocticode 1.0.0
+# nocticode 0.3.0
 
 ./nocticode --help
 ./nocticode --add-project /path/ke/project
@@ -144,6 +144,52 @@ Saat pertama kali dijalankan, AI Nocticode akan otomatis membuat folder runtime 
 ```
 
 Semua data pengguna (konfigurasi, memory, workspace) disimpan **lokal** di folder tersebut — tidak ikut menyebar ke mana pun. Kamu akan dipandu untuk mengonfigurasi provider AI (API key, base URL, model, token) pada first-run.
+
+---
+
+## 📖 Panduan Penggunaan — Alur Kerja ala Developer
+
+> Disusun berdasarkan pengalaman langsung developer AI Nocticode. Panduan ini menjelaskan alur kerja nyata sehari-hari: model AI yang digunakan, siklus 3 mode, cara menambahkan knowledge, dan lapisan memory.
+
+### 🧠 Model AI
+
+AI Nocticode berjalan di atas **3 model dengan peran berbeda**. Contoh stack di bawah ini memakai provider OpenRouter — hanyalah **contoh**, bukan persyaratan wajib. Kamu bebas memilih provider/model apa pun, dikonfigurasi saat first-run setup.
+
+| Peran | Model | Fungsi |
+|---|---|---|
+| Model Inti | `deepseek/deepseek-v4-flash-0731` | Otak utama untuk reasoning & eksekusi task |
+| Model Summarize | `deepseek/deepseek-v4.1-flash` | Merangkum/mengompresi riwayat percakapan (hemat token & biaya) |
+| Model Embedded | `openai/text-embedding-3-small` | Mengubah teks menjadi vektor untuk pencarian semantik (RAG & memory) |
+
+### 🔄 Alur Kerja 3 Mode
+
+Terdapat 3 mode yang saling berhubungan dalam satu siklus kerja:
+
+1. **Chat** — Diskusi di tahap awal atau sekadar tanya jawab (tools: RAG, Long-Term-Memory, Web Search).
+2. **Planner** — Menyusun rencana project. Planner yang dibuat AI dan sudah kamu sepakati di-promote satu per satu — satu Feature per Milestone — menjadi task Active. Ketika sudah ada 1 task Active, kamu bisa switch ke Mode Code untuk eksekusi.
+3. **Code** — Mengeksekusi task Active. Setelah selesai dan AI melapor, switch kembali ke Mode Planner agar AI menandai task tersebut **Completed**, lalu AI akan promote 1 task berikutnya — begitu seterusnya sampai seluruh Feature di dalam Milestone selesai.
+
+> **Catatan penting:** mode switching dilakukan oleh **kamu** (user) — AI tidak bisa pindah mode sendiri. Kendali penuh ada di tanganmu (Human-in-the-loop).
+
+### 📚 Menambah Knowledge
+
+Tiga cara menambahkan knowledge ke AI Nocticode:
+
+1. **Pakai file PRD.md (paling hemat)** — Jika projectmu sudah punya PRD.md, minta AI membacanya, merangkum isinya, lalu menyimpannya ke long-term-memory. Jika belum punya, minta AI membuatkannya terlebih dahulu.
+2. **Scan project (tanpa PRD.md)** — Cukup minta AI scan project lalu simpan pengetahuan tersebut ke long-term-memory. Catatan: scan project membutuhkan token AI yang lumayan besar (biaya API, tergantung kompleksitas project) — bukan beban pada performa komputer.
+3. **Folder knowledge sendiri** — Buat folder knowledge berisi file-file pengetahuan, daftarkan dengan `--add-project <folder>`, minta AI membacanya, lalu minta simpan ke long-term-memory.
+
+> **Tips hemat token:** minta AI menyimpan pengetahuan struktur project secara berkala setiap kali mengerjakan project-mu, lalu perbarui berkala — daripada scan penuh setiap saat.
+
+### 🗃️ Lapisan Memory
+
+AI Nocticode memiliki **3 lapisan memory** yang bisa dipakai di room session mana pun:
+
+| Lapisan | Fungsi |
+|---|---|
+| **Long-term-memory** | Pengetahuan yang bisa di-search AI atau auto-inject sesuai keyword di prompt |
+| **AI Evolution** | Catatan kesalahan AI agar tidak terulang — prioritas HIGH selalu dibawa ke message history |
+| **Session RAG** | History chat yang di-embed untuk pencarian semantik percakapan (di Mode Chat) |
 
 ---
 
