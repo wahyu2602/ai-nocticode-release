@@ -101,6 +101,19 @@ Unduh biner sesuai sistem operasi kamu dari halaman **[Releases](../../releases)
 | Windows (x64) | `nocticode-windows-x64.exe` |
 | Linux (x64) | `nocticode-linux-x64` |
 
+## ✅ Verifikasi Checksum
+
+Setiap rilis menyertakan file **`SHA256SUMS`** berisi sidik jari (hash) dari setiap biner, sehingga kamu bisa memastikan file yang kamu unduh **asli, utuh, dan tidak diutak-atik**.
+
+1. Unduh biner kamu **dan** file `SHA256SUMS` dari halaman **[Releases](../../releases)**.
+2. Hitung hash file yang kamu unduh:
+   ```bash
+   shasum -a 256 nocticode-darwin-x64    # macOS/Linux
+   sha256sum nocticode-linux-x64         # Linux (alternatif)
+   certutil -hashfile nocticode-windows-x64.exe SHA256   # Windows
+   ```
+3. Bandingkan hasilnya dengan hash yang tercantum di `SHA256SUMS`. **Jika sama persis**, file kamu asli dan aman digunakan.
+
 ## 🖥️ Cara Menjalankan
 
 1. Unduh biner yang sesuai OS kamu dari Release.

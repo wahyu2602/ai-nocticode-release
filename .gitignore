@@ -6,3 +6,6 @@ bin/*
 # Artefak build lain (seandainya ada)
 dist/
 *.exe
+
+# Checksum biner — dibuat dari bin/ sebelum di-upload ke Releases (tidak di-commit)
+SHA256SUMS
