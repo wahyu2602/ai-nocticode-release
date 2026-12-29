@@ -32,6 +32,7 @@ Dibangun dengan **filosofi dua peran** agar produktif tanpa kehilangan kendali:
 - **Structured Testing** — Menjalankan test suite dan mengembalikan verdict pass/fail terstruktur untuk alur **TDD**.
 - **Dual-Model Architecture** — Model utama untuk reasoning + model summarizer terpisah untuk kompresi riwayat (hemat token & biaya).
 - **Session RAG** — Ingatan antar-session lewat pencarian semantik atas riwayat percakapan.
+- **Figma Integration** — Baca file/layout Figma dengan auto-save & cache (refresh + `.memory/figma`), hemat panggilan berulang sambil tetap up-to-date.
 - **Cost & Token Tracking** — Memantau penggunaan token dan biaya aktual (USD) per task.
 - **Terminal Sandbox** — Eksekusi perintah shell di dalam workspace dengan pelindung perintah berbahaya.
 - **Strategis Planning** — Mengorganisir pekerjaan menjadi milestone & fitur, lalu mempromosikannya menjadi task yang bisa dieksekusi.
@@ -43,8 +44,9 @@ Dibangun dengan **filosofi dua peran** agar produktif tanpa kehilangan kendali:
 | Tool | Fungsi |
 |---|---|
 | `planner_manager` | Mengelola roadmap strategis — milestone, fitur, promote-to-task |
-| `file_manager` | CRUD penuh pada file & folder (Baca, Tulis, Update, Hapus, Cari) |
+| `file_manager` | CRUD penuh pada file & folder (Baca, Tulis, Update, Hapus, Cari); error "old data does not match" menyertakan `last_updated` |
 | `run_terminal_command` | Menjalankan perintah shell di dalam workspace (sandbox) |
+| `figma_file` | Membaca file/layout Figma — hasil di-cache di `.memory/figma` & bisa di-refresh |
 | `long_term_memory` | Mengelola pengetahuan tahan lama via pencarian semantik |
 | `ai_evolution` | Self-learning — menyimpan pelajaran dari kegagalan tool/koreksi user |
 | `task_state` | Pelacakan task kompleks multi-langkah agar tujuan tidak terlupakan |
@@ -83,7 +85,7 @@ Atau unduh installer-nya lalu jalankan secara manual:
 curl -fsSL -o install.sh https://github.com/wahyu2602/ai-nocticode-release/releases/latest/download/install.sh
 ./install.sh            # versi terbaru (latest)
 ./install.sh -y         # tanpa konfirmasi
-./install.sh --version=0.2.0   # versi spesifik
+./install.sh --version=0.4.0   # versi spesifik
 ./install.sh --prefix=/usr/local/bin
 ./install.sh --uninstall
 ```
