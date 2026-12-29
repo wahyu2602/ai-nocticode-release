@@ -9,6 +9,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - _(nothing yet — ready for the next release)_
 
+## [0.4.0] - 2026-12-29
+
+### Added
+- **Figma tool** — `figma_file` with auto-save & cache. Fetch results are cached in `.memory/figma` and refreshed via the `refresh` argument, so repeated fetches avoid redundant calls while staying up-to-date.
+
+### Changed
+- **file_manager** — the "old data does not match" error now includes a `last_updated` timestamp, making it easier to detect stale data and know when the file was last modified.
+
+### Fixed
+- **Summarize** — notification summary now uses a panic-free model configuration (no more Panic model in Notification Summarize).
+
 ## [0.3.0] - 2026-12-21
 
 ### Added
@@ -46,7 +57,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `bin/` structure to hold per-platform binaries.
 - Release docs (`README.md`, `release-guide.md`).
 
-[Unreleased]: https://github.com/wahyu2602/ai-nocticode-release/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/wahyu2602/ai-nocticode-release/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.4.0
 [0.3.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.3.0
 [0.2.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.2.0
 [0.1.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.1.0
