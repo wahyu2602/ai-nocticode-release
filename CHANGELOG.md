@@ -9,6 +9,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - _(nothing yet — ready for the next release)_
 
+## [0.5.0] - 2026-12-30
+
+### Added
+- **Debug tooling** — `NOCTICODE_DEBUG=1` enables gated logging to stderr (shared `debugLog`/`debugDump` pattern consistent with `browser_installer`).
+- **Global crash safety net** — unhandled rejections/exceptions now dump readable context (last tool, key, status, timestamp) via `safety-net.ts` before exiting, making crashes far easier to diagnose.
+- **Web tools (search_web)** — configurable Bing endpoint & poll timeout via `NOCTICODE_*` env vars.
+
+### Fixed
+- **Web tools (search_web)** — robust result extraction that is resistant to anti-bot "poisoned main world" pages (tiered fallback, no page-JS dependency).
+- **Web tools (search_web)** — Playwright `evaluateAll` callback is now obfuscation-proof (string-extractor pattern), fixing `ReferenceError: _0x…` in the distributed build.
+- **Web tools (search_web)** — self-heal stale/closed Playwright contexts in `searchBing` (re-probe + rebuild fresh context, one retry on `newPage`).
+- **Web tools (goto_page / extract_content)** — poison-safe fallback for `getContent`/`getTitle` (DOM-snapshot fallback when `innerText`/`title` time out or throw on heavy/dynamic pages).
+
 ## [0.4.0] - 2026-12-29
 
 ### Added
@@ -57,7 +70,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `bin/` structure to hold per-platform binaries.
 - Release docs (`README.md`, `release-guide.md`).
 
-[Unreleased]: https://github.com/wahyu2602/ai-nocticode-release/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/wahyu2602/ai-nocticode-release/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.5.0
 [0.4.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.4.0
 [0.3.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.3.0
 [0.2.0]: https://github.com/wahyu2602/ai-nocticode-release/releases/tag/v0.2.0

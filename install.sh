@@ -10,7 +10,7 @@
 # Pemakaian:
 #   ./install.sh                    # install interaktif
 #   ./install.sh -y                 # install tanpa konfirmasi
-#   ./install.sh --version=0.4.0    # versi release spesifik (hanya mode GitHub)
+#   ./install.sh --version=0.5.0    # versi release spesifik (hanya mode GitHub)
 #   ./install.sh --prefix=/usr/local/bin
 #   ./install.sh --skip-path        # jangan sentuh file rc shell
 #   ./install.sh --uninstall        # hapus instalasi (dan opsional config/browser)
@@ -69,7 +69,7 @@ Env:
 
 Contoh:
   $0 -y
-  $0 --version=0.4.0
+  $0 --version=0.5.0
   $0 --prefix=/usr/local/bin
 EOF
 }
@@ -82,7 +82,7 @@ while [[ $# -gt 0 ]]; do
     --uninstall) DO_UNINSTALL=1; shift ;;
     --version=*) RELEASE_VERSION="${1#*=}"; shift ;;
     --version)
-      [[ $# -ge 2 ]] || die "--version butuh nilai (contoh: --version=0.4.0)"
+      [[ $# -ge 2 ]] || die "--version butuh nilai (contoh: --version=0.5.0)"
       RELEASE_VERSION="$2"; shift 2 ;;
     --prefix=*) INSTALL_DIR="${1#*=}"; shift ;;
     --prefix)

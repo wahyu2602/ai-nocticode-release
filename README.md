@@ -85,7 +85,7 @@ Atau unduh installer-nya lalu jalankan secara manual:
 curl -fsSL -o install.sh https://github.com/wahyu2602/ai-nocticode-release/releases/latest/download/install.sh
 ./install.sh            # versi terbaru (latest)
 ./install.sh -y         # tanpa konfirmasi
-./install.sh --version=0.4.0   # versi spesifik
+./install.sh --version=0.5.0   # versi spesifik
 ./install.sh --prefix=/usr/local/bin
 ./install.sh --uninstall
 ```
